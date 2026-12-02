@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>代理软件开启 IPv6 · 完整指引</title>
+<meta name="description" content="检测本地 IPv6 是否可用，并在常用代理软件（安卓 / iOS / Windows）中开启 IPv6 的设置路径。">
+<style>
+  :root {
+    --fg: #1f2328;
+    --fg-2: #24292f;
+    --muted: #6b7280;
+    --line: #e6e8eb;
+    --accent: #0b6bcb;
+    --bg: #f4f5f7;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+  body {
+    margin: 0; padding: 40px 18px 64px;
+    background: var(--bg);
+    color: var(--fg-2);
+    font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+    font-size: 17px; line-height: 1.75;
+    overflow-x: hidden;
+    overflow-wrap: break-word;
+  }
+  .card {
+    max-width: 860px; margin: 0 auto; background: var(--card);
+    border: 1px solid var(--line); border-radius: 16px;
+    padding: 44px 40px 40px;
+    box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 12px 32px -12px rgba(16,24,40,.12);
+    width: 100%; min-width: 0;
+  }
+  header.page-head { border-bottom: 1px solid var(--line); padding-bottom: 22px; margin-bottom: 34px; }
+  header.page-head h1 { font-size: 30px; line-height: 1.3; margin: 0 0 8px; letter-spacing: -.2px; color: var(--fg); }
+  header.page-head p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  h2.step { font-size: 20px; font-weight: 700; color: var(--fg); margin: 0 0 16px; letter-spacing: .2px; }
+  h2.step.gap { margin-top: 40px; }
+  h2.step.sub { margin-top: 42px; margin-bottom: 4px; }
+
+  ol.top { margin: 0; padding-left: 26px; }
+  ol.top > li { padding-left: 6px; margin: 6px 0; }
+  ol.top > li::marker { color: #8b939c; }
+  b { font-weight: 700; color: var(--fg); }
+
+  a.link {
+    color: var(--accent); text-decoration: none;
+    border-bottom: 1px solid rgba(11,107,203,.35);
+  }
+  a.link:hover { border-bottom-color: var(--accent); }
+
+  ul.results { list-style: none; margin: 8px 0 0; padding-left: 20px; }
+  ul.results > li { position: relative; padding-left: 26px; margin: 10px 0; }
+  ul.results > li::before {
+    content: ""; position: absolute; left: 2px; top: 11px;
+    width: 7px; height: 7px; border-radius: 50%;
+    border: 1.6px solid #a3aab2;
+  }
+  .ic { margin-right: 2px; }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    font-size: .88em; background: #f2f4f6; color: #30363d;
+    border-radius: 6px; padding: 2px 7px;
+    white-space: nowrap;
+    overflow-wrap: anywhere;
+  }
+
+  .plat { display: flex; align-items: center; gap: 9px; margin: 36px 0 2px; font-size: 19px; font-weight: 700; color: var(--fg); }
+  .plat .em { font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif; font-size: 21px; line-height: 1; width: 24px; text-align: center; }
+
+  table.tbl { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 4px; }
+  table.tbl col.c1 { width: 42%; }
+  th, td { text-align: left; vertical-align: top; padding: 15px 14px 15px 0; border-bottom: 1px solid #eceef1; overflow-wrap: anywhere; }
+  th:last-child, td:last-child { padding-right: 0; padding-left: 14px; }
+  th { font-size: 15px; font-weight: 500; color: var(--muted); padding-top: 6px; padding-bottom: 11px; border-bottom: 1px solid #e0e3e7; }
+  td.name { font-weight: 600; color: var(--fg); }
+  td.path { color: var(--fg-2); }
+  tr:last-child td { border-bottom: none; }
+  .dots { color: #b8bec6; letter-spacing: 2px; }
+
+  footer.page-foot { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; color: var(--muted); font-size: 14.5px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--fg); color: #fff; text-decoration: none;
+    font-size: 14.5px; font-weight: 600; border-radius: 9px;
+    padding: 9px 16px;
+  }
+  .btn:hover { background: #000; }
+
+  @media (max-width: 640px) {
+    body { padding: 18px 12px 40px; font-size: 16px; }
+    .card { padding: 26px 18px 26px; border-radius: 12px; }
+    header.page-head h1 { font-size: 24px; }
+    h2.step { font-size: 18px; }
+    table.tbl, thead, tbody, tr, td, th { display: block; width: auto; }
+    table.tbl col.c1 { width: auto; }
+    thead { display: none; }
+    tr { padding: 14px 0; border-bottom: 1px solid #eceef1; }
+    tr:last-child { border-bottom: none; }
+    td { padding: 0 !important; border: none !important; }
+    td.name { margin-bottom: 5px; }
+    td.path { color: #3d444d; }
+    code { white-space: normal; word-break: break-all; }
+    footer.page-foot { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<main class="card">
+  <header class="page-head">
+    <h1>代理软件开启 IPv6</h1>
+    <p>先确认本地有 IPv6，再在代理软件里打开 IPv6 入站开关。</p>
+  </header>
+
+  <h2 class="step">第一步：检测本地 IPv6 是否可用</h2>
+  <ol class="top">
+    <li><b>断开代理</b>（关闭所有代理软件或系统代理设置）。</li>
+    <li>访问 <a class="link" href="https://ipleak.net/" target="_blank" rel="noopener">https://ipleak.net/</a>。</li>
+    <li>查看检测结果：
+      <ul class="results">
+        <li>✅ <b>有两条 IP 地址，其中一条是</b> <code>2a05:d014:1f70:b000:c129:d6be:c347:abcd</code> 这种类似的一串地址 → 说明本地有 IPv6，继续下一步。</li>
+        <li>❌ <b>IPv6 test not reachable. (error)</b> → 说明本地无 IPv6，本方案无效，请检查运营商或路由器设置。</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h2 class="step gap">第二步：在代理软件中开启 IPv6</h2>
+  <ol class="top">
+    <li>打开你的代理软件。</li>
+    <li>找到 IPv6 入站开关并开启（具体位置见下方常用软件列表）。</li>
+    <li>彻底关闭代理软件，再重新打开。</li>
+  </ol>
+
+  <h2 class="step sub">常用代理软件 IPv6 开启位置</h2>
+
+  <div class="plat"><span class="em">🤖</span><span>安卓</span></div>
+  <table class="tbl">
+    <colgroup><col class="c1"><col></colgroup>
+    <thead><tr><th>软件名称</th><th>设置路径</th></tr></thead>
+    <tbody>
+      <tr><td class="name">Bettbox</td><td class="path">更多 → 内核配置 → 常规 → IPv6</td></tr>
+      <tr><td class="name">Flclash</td><td class="path">工具 → 常规 → 内核 → 开启 IPv6</td></tr>
+      <tr><td class="name">Flyclash</td><td class="path">1. 设置 → 网络 → 允许 IPv6　2. 设置 → 覆写 → 常规 → IPv6 已启用</td></tr>
+      <tr><td class="name">Clash Meta</td><td class="path">1. 设置 → 网络 → 允许 IPv6　2. 设置 → 覆写 → 常规 → IPv6 已启用</td></tr>
+      <tr><td class="name">Nekobox</td><td class="path">设置 → 路由设置 → IPv6 路由优先</td></tr>
+      <tr><td class="name">V2rayNG</td><td class="path">设置 → VPN 设置 → 启用 IPv6 + IPv6 优先</td></tr>
+      <tr><td class="name">Clashmi</td><td class="path">核心设置 → IPv6 启用</td></tr>
+      <tr><td class="name">Karing</td><td class="path">左上角齿轮 → IPv6 启用 / 优先</td></tr>
+      <tr><td class="name"><span class="dots">…</span></td><td class="path"></td></tr>
+    </tbody>
+  </table>
+
+  <div class="plat"><span class="em">🍎</span><span>iOS</span></div>
+  <table class="tbl">
+    <colgroup><col class="c1"><col></colgroup>
+    <thead><tr><th>软件名称</th><th>设置路径</th></tr></thead>
+    <tbody>
+      <tr><td class="name">Shadowrocket</td><td class="path">配置 → 本地文件右侧的 ① → 通用 → 启用 IPv6 打开 + IPv6 优先关闭</td></tr>
+      <tr><td class="name">Loon</td><td class="path">配置 → 高级配置 → IP stack → IPv6 优先，TUN IPv6 配置开启</td></tr>
+      <tr><td class="name">Karing</td><td class="path">左上角齿轮 → IPv6 启用 / 优先</td></tr>
+      <tr><td class="name">Clashmi</td><td class="path">核心设置 → IPv6 启用</td></tr>
+      <tr><td class="name"><span class="dots">…</span></td><td class="path"></td></tr>
+    </tbody>
+  </table>
+
+  <div class="plat"><span class="em">💻</span><span>Windows</span></div>
+  <table class="tbl">
+    <colgroup><col class="c1"><col></colgroup>
+    <thead><tr><th>软件名称</th><th>设置路径</th></tr></thead>
+    <tbody>
+      <tr><td class="name">V2rayN</td><td class="path">设置 → 参数设置 → TUN 模式设置 → 启用 IPv6（使用时使用 TUN 模式）</td></tr>
+      <tr><td class="name">Clash Verge</td><td class="path">设置 → IPv6 打开</td></tr>
+      <tr><td class="name">Bettbox</td><td class="path">更多 → 内核配置 → 常规 → IPv6</td></tr>
+      <tr><td class="name">Flclash</td><td class="path">工具 → 常规 → 内核 → 开启 IPv6</td></tr>
+      <tr><td class="name">Clash Party / Sparkle</td><td class="path">左侧内核设置 → IPv6 启用</td></tr>
+      <tr><td class="name">Clashmi</td><td class="path">核心设置 → IPv6 启用</td></tr>
+      <tr><td class="name">Karing</td><td class="path">左上角齿轮 → IPv6 启用 / 优先</td></tr>
+    </tbody>
+  </table>
+
+  <footer class="page-foot">
+    <span>如需保存或转发，可下载整页长图。</span>
+    <a class="btn" href="ipv6-guide.png" download>⬇ 下载高清长图 (PNG)</a>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# 临时/日志
+_*
+*.log
+*.tmp
+*.bak
+
+# 系统垃圾
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 编辑器
+.vscode/
+.idea/
