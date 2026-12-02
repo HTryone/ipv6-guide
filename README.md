@@ -36,7 +36,15 @@ python -m http.server 8080
 
 ## 部署
 
-**线上地址：<https://ipv6-guide.pages.dev/>**（Cloudflare Pages，项目 `ipv6-guide`，账户 A / Taylorpoly26）
+**线上地址：<https://ipv6.wujiecloud.top/>**（Cloudflare Pages 项目 `ipv6-guide`，账户 A / Taylorpoly26，zone `wujiecloud.top`）
+
+配套地址：
+
+| 地址 | 说明 |
+|---|---|
+| <https://ipv6.wujiecloud.top/> | 正式域名（自定义域，Google Trust Services 证书，自动续期） |
+| <https://ipv6-guide.pages.dev/> | Pages 默认域名，同样可访问 |
+| `ipv6.wujiecloud.top` → CNAME `ipv6-guide.pages.dev` | 已开橙云代理（proxied） |
 
 改完内容后一条命令重新发布：
 
@@ -49,5 +57,9 @@ pwsh -File deploy-cloudflare.ps1  # 发布到 Cloudflare Pages
 读取 `CF_API_TOKEN` / `CF_ACCOUNT_ID`，只在进程内注入环境变量交给 wrangler，不落盘、不回显；
 只上传 `index.html` 与 `ipv6-guide.png` 两个文件。
 
-> 本仓库也同步在 GitHub（`HTryone/ipv6-guide`），其 GitHub Pages 只是早期备份，
-> 正式发布地址以上面的 Cloudflare Pages 域名为准。
+> 本仓库也同步在 GitHub（`HTryone/ipv6-guide`）。该仓库的 GitHub Pages **已停用**（早期临时部署，返回 404），
+> 正式发布只走上面的 Cloudflare Pages。
+>
+> 踩坑记录：给 Pages 绑自定义域时，若 CNAME **一开始就开着橙云代理**，HTTP 验证会卡在 `pending`，
+> 甚至转成 `error: Verification is in undefined status`。做法是先把该 CNAME 设为 **DNS only**（灰云），
+> 等域名 `active`、证书签发后再改回 proxied。本机已按此走过一遍，现在为 proxied + 证书正常。
