@@ -12,3 +12,7 @@ desktop.ini
 # 编辑器
 .vscode/
 .idea/
+
+# wrangler 本地状态
+.wrangler/
+.deploy/
