@@ -36,4 +36,18 @@ python -m http.server 8080
 
 ## 部署
 
-仓库根目录即站点根目录，`main` 分支作为 GitHub Pages 的发布源（Settings → Pages → Source: Deploy from a branch → `main` / `/ (root)`）。
+**线上地址：<https://ipv6-guide.pages.dev/>**（Cloudflare Pages，项目 `ipv6-guide`，账户 A / Taylorpoly26）
+
+改完内容后一条命令重新发布：
+
+```powershell
+pwsh -File build-image.ps1        # 改了 index.html 才需要，重出长图
+pwsh -File deploy-cloudflare.ps1  # 发布到 Cloudflare Pages
+```
+
+`deploy-cloudflare.ps1` 从 `D:\perca\S\.DSH\cloudflareapi\账户A-wujiecloud-Taylorpoly26.env`
+读取 `CF_API_TOKEN` / `CF_ACCOUNT_ID`，只在进程内注入环境变量交给 wrangler，不落盘、不回显；
+只上传 `index.html` 与 `ipv6-guide.png` 两个文件。
+
+> 本仓库也同步在 GitHub（`HTryone/ipv6-guide`），其 GitHub Pages 只是早期备份，
+> 正式发布地址以上面的 Cloudflare Pages 域名为准。
