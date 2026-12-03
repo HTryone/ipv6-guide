@@ -1,250 +1,86 @@
-# TG 自动回复文案 · 代理软件开启 IPv6
+TG 自动回复 · 纯文字版（一大段，直接复制粘贴）
 
-> 配套页面：<https://ipv6.wujiecloud.top/> ｜ 官网：<https://wujiecloud.top/>
-> 用法：把「关键词」填进机器人/群管的关键词回复列表，「回复内容」原样粘进去。多条回复用 `---` 分隔。
-> 占位符：`{官网}` = https://wujiecloud.top/ ，`{教程}` = https://ipv6.wujiecloud.top/ ，`{长图}` = https://ipv6.wujiecloud.top/ipv6-guide.png
+────────────────────────────
+关键词（正则表达式 · 按优先级从上到下匹配，命中即停）
+────────────────────────────
 
----
+【优先级 1】暂不支持的客户端
+(?i)(karing|loon|bettbox|neko\s*box|fly\s*clash|clash\s*verge|clash\s*meta|clash\s*party|sparkle|sing-?box|v2raya)
 
-## 一、总入口 / 兜底
+【优先级 2】V2ray 系列
+(?i)v2ray\s*(ng|n)
 
-**关键词**：`帮助` `help` `菜单` `怎么用` `教程` `IPv6` `ipv6` `V6` `v6` `IPV6`
+【优先级 3】FlClash
+(?i)fl\s*clash
 
-**回复内容**：
+【优先级 4】Clashmi
+(?i)clash\s*mi
 
-```
-📖 IPv6 开启教程（图文 + 长图）
-{教程}
+【优先级 5】iOS 小火箭
+(?i)(shadow\s*rocket|小火箭)
 
-本平台目前支持两款软件：
-· 安卓 → V2rayNG 或 FlClash
-· Windows → V2rayN 或 FlClash
-· iOS → 小火箭（Shadowrocket）或 Clashmi
+【优先级 6】IPv6 检测
+(?i)(ipleak|not\s*reachable|检测|测试|(v6|ipv6).{0,6}(怎么开|怎么设置|如何开|如何设置|怎么开启|如何开启|开不了|打不开)|(有没有|支持).{0,3}v6)
 
-直接回复数字或关键词，我会把对应的设置路径发给你：
-1️⃣ IPv6 检测方法
-2️⃣ 安卓 V2rayNG
-3️⃣ 安卓 / Windows FlClash
-4️⃣ Windows V2rayN
-5️⃣ iOS 小火箭
-6️⃣ iOS Clashmi
-7️⃣ 设置了还是不生效
+【优先级 7】设置了不生效 / 兼容性
+(不生效|没生效|没用|不行|没效果|不成功|兼容|连不上|用不了|失败|还是不行)
 
-官网：{官网}
-```
+【优先级 8】软件推荐
+(软件|客户端|用什么|用哪个|推荐|哪个好|下载|支持什么|支持哪些)
 
----
+【优先级 9】官网 / 人工
+(官网|客服|人工|联系|购买|续费|订阅|付款|支付|多少钱)
 
-## 二、IPv6 检测
+【优先级 10】总入口（兜底）
+(?i)^\s*(帮助|help|菜单|教程|ipv6|v6|开始|/start|/help)\s*$
 
-**关键词**：`检测` `测试` `v6检测` `ipv6检测` `怎么看v6` `有没有v6` `ipleak` `IPv6 test not reachable`
+────────────────────────────
+正则说明（重要，别踩坑）
+────────────────────────────
 
-**回复内容**：
+1. 必须按优先级顺序匹配，命中即停。
+   「clash」是万能陷阱词：FlClash、Clashmi、Clash Verge、Clash Meta 全都含 clash。
+   所以「暂不支持」必须排最前，先吃掉 Clash Verge / Clash Meta，再让 fl\s*clash、clash\s*mi 匹配自己的。
 
-```
-🔍 先确认你的网络到底有没有 IPv6
+2. 不要单独用 clash 当关键词。
+   (?i)clash 会把 FlClash 和 Clashmi 一起命中，用户问什么都会收到同一条回复。
 
-1. 断开代理（关掉所有代理软件或系统代理）
-2. 打开 https://ipleak.net/
-3. 看结果：
+3. 不要单独用 v2 当关键词。
+   v2 会命中 v2raya（不在支持范围），所以用 v2ray\s*(ng|n) 精确到两款。
 
-✅ 有两条 IP，其中一条是 2a05:d014:1f70:b000:... 这种一长串地址
-   → 本地有 IPv6，可以继续开启
+4. 中文不要加 \b。
+   \b 是 ASCII 词边界，包中文会匹配异常。中文直接写词就行。
 
-❌ 显示 IPv6 test not reachable. (error)
-   → 本地没有 IPv6，开了也没用，请先检查运营商或路由器
-     （路由器需开启 IPv6 / 部分光猫要改成桥接）
+5. (?i) 是大小写不敏感开关。
+   Python / Go / PHP / PCRE 直接写在开头即可；
+   JavaScript 不支持内联 (?i)，要删掉它，改用 /i 标志（new RegExp(pat, 'i')）。
 
-完整教程：{教程}
-```
+6. 空白要允许。
+   用户常打成「fl clash」「v2ray ng」「shadow rocket」，
+   所以统一用 \s* 而不是直接连写，同时也能匹配连写的 flclash、v2rayng。
 
----
+7. 兜底正则用 ^\s*...\s*$ 锚定整句。
+   不锚定的话「帮助」会命中「这个帮助不大」这类闲聊。
 
-## 三、软件推荐（用户问「用什么软件」）
+8. 如果机器人只支持纯关键词、不支持正则，
+   就把每个正则里的 | 拆开，逐个录成独立关键词；
+   顺序仍要保证「暂不支持」那一组排最前。
 
-**关键词**：`软件` `客户端` `用什么` `推荐` `哪个好` `app` `下载` `支持什么`
+9. 检测规则里单独放了「检测」「测试」两个裸词，
+   因为它们很少出现在闲聊里；同时用 (v6|ipv6).{0,6}(怎么开|如何开|...) 兜住「v6怎么开」这类问法。
 
-**回复内容**：
+────────────────────────────
+回复内容
+────────────────────────────
 
-```
-📱 本平台目前只支持这两款，其他客户端暂不保证可用
+📖 IPv6 开启教程（图文）：https://ipv6.wujiecloud.top/ ，官网：https://wujiecloud.top/ 。本平台目前只支持这两款软件：安卓用 V2rayNG 或 FlClash，Windows 用 V2rayN 或 FlClash，iOS 用小火箭 Shadowrocket 或 Clashmi，其他客户端暂不保证可用。开之前先确认你的网络真的有 IPv6：断开所有代理，打开 https://ipleak.net/ ，如果能看到两条 IP、其中一条是 2a05:d014:1f70:b000:... 这种一长串地址，说明本地有 IPv6，可以继续；如果显示 IPv6 test not reachable. (error)，说明本地没有 IPv6，开了也没用，需要先检查运营商或路由器（路由器要开启 IPv6，部分光猫需要改桥接）。
 
-· 安卓：V2rayNG（V2ray 系列）或 FlClash
-· Windows：V2rayN（V2ray 系列）或 FlClash
-· iOS：小火箭 Shadowrocket 或 Clashmi
+开启位置分别是：安卓 V2rayNG 在「设置 → VPN 设置」，打开「启用 IPv6」和「IPv6 优先」；Windows V2rayN 在「设置 → 参数设置 → TUN 模式设置」启用 IPv6，注意必须用 TUN 模式才生效；FlClash 在「工具 → 常规 → 内核」打开「IPv6」，安卓和 Windows 路径一样；iOS 小火箭在「配置 → 本地文件右侧的 ① → 通用」，打开「启用 IPv6」、关闭「IPv6 优先」，注意是开一个关一个，两个都开容易出问题；Clashmi 在「核心设置」打开「IPv6 启用」，iOS 和安卓路径相同。改完一定要彻底退出软件再重新打开，后台也要划掉，然后重新测试。如果按教程设置后 IPv6 还是不生效，多半是客户端和本机系统或节点存在兼容性问题，这种情况反复调参数往往没用，换一款软件通常更快解决：安卓在 V2rayNG 和 FlClash 之间互换，Windows 在 V2rayN 和 FlClash 之间互换，iOS 在小火箭和 Clashmi 之间互换，注意先彻底退出原软件、装好另一款、重新导入订阅，再按教程开启 IPv6 测一次，千万不要两个客户端同时开着，会抢 TUN 或 VPN 造成冲突。两款都试过还是不行，或者有购买、续费、订阅导入的问题，直接到官网 https://wujiecloud.top/ 联系在线客服，或在群里 @ 管理员。
 
-推荐组合：
-安卓首选 V2rayNG，需要规则分流再用 FlClash
-Windows 首选 V2rayN，界面更简单
-iOS 首选小火箭，稳定性最好
-
-各软件 IPv6 开关位置：{教程}
-官网：{官网}
-```
-
----
-
-## 四、V2ray 系列（V2rayNG / V2rayN）
-
-**关键词**：`v2` `V2` `v2ray` `v2rayng` `v2rayn` `V2rayNG` `V2rayN` `2`
-
-**回复内容**：
-
-```
-🟦 V2ray 系列开启 IPv6
-
-▸ 安卓 V2rayNG
-  设置 → VPN 设置 → 打开「启用 IPv6」+「IPv6 优先」
-
-▸ Windows V2rayN
-  设置 → 参数设置 → TUN 模式设置 → 启用 IPv6
-  注意：必须使用 TUN 模式才会生效
-
-改完请彻底退出软件再重新打开。
-
-图文教程：{教程}
-```
-
----
-
-## 五、FlClash
-
-**关键词**：`flclash` `FlClash` `fl` `clash` `3`
-
-**回复内容**：
-
-```
-🟩 FlClash 开启 IPv6
-
-工具 → 常规 → 内核 → 打开「IPv6」
-
-安卓和 Windows 路径一样。
-改完请彻底退出软件再重新打开，然后重新测试。
-
-图文教程：{教程}
-```
-
----
-
-## 六、iOS 小火箭
-
-**关键词**：`小火箭` `shadowrocket` `Shadowrocket` `sr` `SR` `5`
-
-**回复内容**：
-
-```
-🚀 小火箭 Shadowrocket 开启 IPv6
-
-配置 → 本地文件右侧的 ① → 通用
-· 打开「启用 IPv6」
-· 关闭「IPv6 优先」
-
-注意是「开一个、关一个」，两个都开反而容易出问题。
-改完请划掉后台重新打开小火箭。
-
-图文教程：{教程}
-```
-
----
-
-## 七、Clashmi
-
-**关键词**：`clashmi` `Clashmi` `ClashMi` `6`
-
-**回复内容**：
-
-```
-🔷 Clashmi 开启 IPv6
-
-核心设置 → 打开「IPv6 启用」
-
-iOS 和安卓路径相同。
-改完请彻底退出软件再重新打开。
-
-图文教程：{教程}
-```
-
----
-
-## 八、设置了还是不生效 / 兼容性问题
-
-**关键词**：`不生效` `没用` `不行` `还是不行` `兼容` `连不上` `7`
-
-**回复内容**：
-
-```
-💡 设置了 IPv6 还是不行？先换一款软件试试
-
-部分软件和本机系统 / 节点存在兼容性问题，这种情况反复调参数往往没用，
-换一款软件通常更快解决：
-
-· 安卓：V2rayNG ↔ FlClash 互换
-· Windows：V2rayN ↔ FlClash 互换
-· iOS：小火箭 ↔ Clashmi 互换
-
-操作要点：
-1. 先彻底退出原软件（后台也要划掉）
-2. 安装另一款，重新导入订阅
-3. 按教程开启 IPv6 后再测一次
-
-⚠️ 不要两个客户端同时开着，会抢 TUN / VPN 造成冲突。
-
-两款都不行请联系我们：{官网}
-```
-
----
-
-## 九、其他客户端（暂不支持）
-
-**关键词**：`karing` `Karing` `loon` `Loon` `bettbox` `Bettbox` `nekobox` `NekoBox` `flyclash` `FlyClash` `clash verge` `Clash Verge` `clash meta` `Clash Meta` `clash party` `sparkle` `v2raya` `singbox` `sing-box`
-
-**回复内容**：
-
-```
-⚠️ 该客户端本平台暂不支持
-
-你提到的软件目前不在我们的支持范围内，IPv6 开关可能有兼容性问题，
-建议改用以下客户端，设置路径我们已经验证过：
-
-· 安卓：V2rayNG 或 FlClash
-· Windows：V2rayN 或 FlClash
-· iOS：小火箭 Shadowrocket 或 Clashmi
-
-各软件 IPv6 开启位置：{教程}
-```
-
----
-
-## 十、官网 / 人工
-
-**关键词**：`官网` `客服` `人工` `联系` `购买` `续费` `订阅`
-
-**回复内容**：
-
-```
-🌐 官网：{官网}
-
-购买、续费、订阅导入等问题请直接在群里 @ 管理员，
-或到官网联系在线客服。
-
-IPv6 相关教程：{教程}
-```
-
----
-
-## 附：关键词总表（便于批量录入）
-
-| 主题 | 关键词 |
-|---|---|
-| 总入口 | 帮助 / help / 菜单 / 怎么用 / 教程 / IPv6 / ipv6 / V6 / v6 / 1 |
-| IPv6 检测 | 检测 / 测试 / v6检测 / ipv6检测 / 有没有v6 / ipleak / not reachable |
-| 软件推荐 | 软件 / 客户端 / 用什么 / 推荐 / 哪个好 / app / 下载 / 支持什么 |
-| V2ray 系列 | v2 / v2ray / v2rayng / v2rayn / 2 |
-| FlClash | flclash / fl / clash / 3 |
-| 小火箭 | 小火箭 / shadowrocket / sr / 5 |
-| Clashmi | clashmi / 6 |
-| 不生效 | 不生效 / 没用 / 不行 / 兼容 / 连不上 / 7 |
-| 不支持客户端 | karing / loon / bettbox / nekobox / flyclash / clash verge / clash meta / clash party / sparkle / singbox |
-| 官网人工 | 官网 / 客服 / 人工 / 联系 / 购买 / 续费 / 订阅 |
-
-> 建议：关键词不区分大小写匹配；「clash」只挂到 FlClash 上，否则会和 Clash Verge 等冲突。
+────────────────────────────
+备用域名（教程打不开时用这个）
+────────────────────────────
+官网：https://wujiecloud.top/
+IPv6 教程：https://ipv6.wujiecloud.top/
+教程备用（Cloudflare 默认域名）：https://ipv6-guide.pages.dev/
+IPv6 检测：https://ipleak.net/
