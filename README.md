@@ -3,8 +3,10 @@
 一个单页静态站点：检测本地 IPv6 是否可用，并在本平台支持的代理软件中开启 IPv6 入站开关的设置路径。
 
 > **平台范围**：本平台（<https://wujiecloud.top/>）目前只支持 **V2ray 系列**（V2rayNG / V2rayN）与 **FlClash**。
-> 其余客户端（Bettbox、Flyclash、Clash Meta、Nekobox、Clashmi、Karing、Shadowrocket、Loon、Clash Verge、Clash Party / Sparkle 等）
-> 的说明**保留在 `index.html` 的 HTML 注释里，没有删除**，后期支持时把注释放开即可恢复。
+> 安卓 / Windows 的其余客户端（Bettbox、Flyclash、Clash Meta、Nekobox、Clashmi、Karing、Clash Verge、Clash Party / Sparkle 等）
+> 说明**保留在 `index.html` 的 HTML 注释里，没有删除**，后期支持时把注释放开即可恢复。
+>
+> **iOS 列表原样保留**（Shadowrocket / Loon / Karing / Clashmi），用户明确要求不改动。
 
 - 纯静态、零依赖、无外部字体与脚本，离线可看。
 - 响应式：桌面为两列表格，窄屏（≤640px）自动改为「软件名 / 设置路径」纵向卡片。
@@ -15,9 +17,14 @@
 | 文件 | 说明 |
 |---|---|
 | `index.html` | 站点唯一页面（响应式）。改内容只改它。 |
-| `ipv6-guide.png` | 由页面渲染出的高清长图（2591×7213，供分享/保存）。 |
+| `ipv6-guide.png` | 由页面渲染出的高清长图（2591×5373，供分享/保存）。 |
 | `build-image.ps1` | 重新生成 `ipv6-guide.png` 的脚本。 |
 | `.nojekyll` | 让 GitHub Pages 跳过 Jekyll，原样发布静态文件。 |
+| `aa/index-full.html` | **全量存档页**：含全部客户端（含已注释的那些），不受平台限制。 |
+| `aa/ipv6-guide-full.png` | 全量存档页渲染出的长图（2591×7541）。 |
+| `aa/build-full-image.ps1` | 重新生成 `aa/ipv6-guide-full.png` 的脚本。 |
+
+> `aa/` 只做本地/GitHub 存档，`deploy-cloudflare.ps1` **不会**上传它，正式站点仍只有 `index.html` + `ipv6-guide.png`。
 
 ## 修改内容
 

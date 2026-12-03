@@ -50,6 +50,19 @@
     font-size: 14px; font-weight: 600; color: #0a5cb0; white-space: nowrap;
   }
 
+  .tip {
+    margin: 30px 0 0; padding: 16px 18px;
+    background: #fff8e8; border: 1px solid #f4e0b4; border-left: 4px solid #e0a52b;
+    border-radius: 10px; font-size: 15.5px; line-height: 1.7;
+  }
+  .tip .tip-title { font-weight: 700; color: var(--fg); margin-bottom: 4px; }
+  .tip b { color: var(--fg); }
+  .tip .switch {
+    display: inline-block; margin: 2px 4px 2px 0; padding: 1px 9px;
+    background: #fff; border: 1px solid #e8d3a4; border-radius: 999px;
+    font-size: 14px; font-weight: 600; color: #8a5d00; white-space: nowrap;
+  }
+
   h2.step { font-size: 20px; font-weight: 700; color: var(--fg); margin: 0 0 16px; letter-spacing: .2px; }
   h2.step.gap { margin-top: 40px; }
   h2.step.sub { margin-top: 42px; margin-bottom: 4px; }
@@ -137,8 +150,8 @@
     <span class="tag">V2ray 系列</span><span class="tag">FlClash</span>
     <div style="margin-top:8px">
       本平台（<a class="link" href="https://wujiecloud.top/" target="_blank" rel="noopener">wujiecloud.top</a>）
-      暂时只支持 <b>V2ray 系列</b>（V2rayNG / V2rayN）与 <b>FlClash</b>，其他客户端暂不支持，
-      下方仅列出这两款软件的设置路径。iOS 端本平台暂未提供支持的客户端。
+      暂时只支持 <b>V2ray 系列</b>（V2rayNG / V2rayN）与 <b>FlClash</b>，其他客户端暂不支持；
+      iOS 端保留原有列表，未做改动。
     </div>
   </div>
 
@@ -183,12 +196,6 @@
     </tbody>
   </table>
 
-  <!--
-  ============================================================
-  以下软件本平台暂不支持，先注释掉，后续需要再放开。
-  （iOS 端同样暂无本平台支持的客户端，如需恢复请一并放开。）
-  ============================================================
-
   <div class="plat"><span class="em">🍎</span><span>iOS</span></div>
   <table class="tbl">
     <colgroup><col class="c1"><col></colgroup>
@@ -198,8 +205,32 @@
       <tr><td class="name">Loon</td><td class="path">配置 → 高级配置 → IP stack → IPv6 优先，TUN IPv6 配置开启</td></tr>
       <tr><td class="name">Karing</td><td class="path">左上角齿轮 → IPv6 启用 / 优先</td></tr>
       <tr><td class="name">Clashmi</td><td class="path">核心设置 → IPv6 启用</td></tr>
+      <tr><td class="name"><span class="dots">…</span></td><td class="path"></td></tr>
     </tbody>
   </table>
+
+  <div class="tip">
+    <div class="tip-title">💡 提示：部分软件存在兼容性问题，可切换软件操作</div>
+    <div>
+      如果按上面的路径设置后 IPv6 仍然不生效，可能是<b>客户端与本机系统 / 节点存在兼容性问题</b>。
+      此时无需反复调参，<b>换一款软件操作</b>通常更快：
+    </div>
+    <div style="margin-top:8px">
+      <span class="switch">V2rayNG ↔ FlClash</span>
+      <span class="switch">V2rayN ↔ FlClash</span>
+    </div>
+    <div style="margin-top:8px">
+      同一台设备上安装另一款本平台支持的软件，重新导入订阅、开启 IPv6 后再测一次即可。
+      切换前请先<b>彻底退出</b>原软件，避免两个客户端同时接管 TUN / VPN 造成冲突。
+      如两款软件均无效，请联系我们：<a class="link" href="https://wujiecloud.top/" target="_blank" rel="noopener">wujiecloud.top</a>。
+    </div>
+  </div>
+
+  <!--
+  ============================================================
+  以下客户端本平台暂不支持，先注释掉，后期支持再放开。
+  （iOS 列表按用户要求原样保留，未做改动。）
+  ============================================================
 
   <div class="plat"><span class="em">🤖</span><span>安卓（其他客户端，暂不支持）</span></div>
   <table class="tbl">
