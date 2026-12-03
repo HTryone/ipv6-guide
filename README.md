@@ -1,6 +1,10 @@
 # 代理软件开启 IPv6
 
-一个单页静态站点：检测本地 IPv6 是否可用，并在常用代理软件（安卓 / iOS / Windows）中开启 IPv6 入站开关的设置路径。
+一个单页静态站点：检测本地 IPv6 是否可用，并在本平台支持的代理软件中开启 IPv6 入站开关的设置路径。
+
+> **平台范围**：本平台（<https://wujiecloud.top/>）目前只支持 **V2ray 系列**（V2rayNG / V2rayN）与 **FlClash**。
+> 其余客户端（Bettbox、Flyclash、Clash Meta、Nekobox、Clashmi、Karing、Shadowrocket、Loon、Clash Verge、Clash Party / Sparkle 等）
+> 的说明**保留在 `index.html` 的 HTML 注释里，没有删除**，后期支持时把注释放开即可恢复。
 
 - 纯静态、零依赖、无外部字体与脚本，离线可看。
 - 响应式：桌面为两列表格，窄屏（≤640px）自动改为「软件名 / 设置路径」纵向卡片。
