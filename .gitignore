@@ -16,3 +16,7 @@ desktop.ini
 # wrangler 本地状态
 .wrangler/
 .deploy/
+
+# DSH 工作区数据（记忆等，不入库）
+.DSH/
+.workbuddy/
